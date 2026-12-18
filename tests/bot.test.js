@@ -74,6 +74,9 @@ describe('bot', () => {
     await ctx.send('10 lunch')
     await ctx.send('/export')
 
-    expect(ctx.sent.some((s) => s.method === 'sendDocument')).toBe(true)
+    const doc = ctx.sent.find((s) => s.method === 'sendDocument')
+    const now = new Date()
+    const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+    expect(doc.payload.document.filename).toBe(`expenses-${month}.csv`)
   })
 })

@@ -65,7 +65,9 @@ export function createBot(token, store, { currency = '₾', botInfo } = {}) {
     const expenses = store.list(ctx.from.id, start, end)
     if (expenses.length === 0) return ctx.reply(`No expenses in ${label} to export.`)
 
-    const file = new InputFile(Buffer.from(toCsv(expenses)), `expenses-${start.toISOString().slice(0, 7)}.csv`)
+    // Use the local year and month: toISOString() is in UTC and can give the previous month.
+    const month = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`
+    const file = new InputFile(Buffer.from(toCsv(expenses)), `expenses-${month}.csv`)
     return ctx.replyWithDocument(file, { caption: `${expenses.length} expenses from ${label}` })
   })
 
